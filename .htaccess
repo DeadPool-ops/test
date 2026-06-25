@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block access to hidden files (.env, .git, etc.)
+    RewriteRule ^\.env$ - [F,L]
+    RewriteRule ^\.git - [F,L]
+
+    # Route everything through index.php (removes index.php from URLs)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php/$1 [L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    # If mod_rewrite is not available, redirect to index.php manually
+    ErrorDocument 404 /index.php
+</IfModule>

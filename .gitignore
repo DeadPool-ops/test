@@ -1,0 +1,93 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  CI3 Starter Template — .gitignore
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Environment ───────────────────────────────────────────────────────────────
+# NEVER commit .env — it contains credentials and local config.
+# Commit .env.example instead.
+.env
+
+# ── CI3: Generated / runtime files ────────────────────────────────────────────
+application/logs/*
+!application/logs/index.html
+!application/logs/.htaccess
+
+application/cache/*
+!application/cache/index.html
+!application/cache/.htaccess
+
+# Session files (when SESS_DRIVER=files and a custom SESS_SAVE_PATH is set)
+application/sessions/*
+!application/sessions/index.html
+!application/sessions/.htaccess
+
+# ── Dependencies ──────────────────────────────────────────────────────────────
+/vendor/
+node_modules/
+composer.lock
+
+# ── OS files ──────────────────────────────────────────────────────────────────
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ── IDE / Editor ──────────────────────────────────────────────────────────────
+# VS Code
+.vscode/
+!.vscode/extensions.json
+
+# JetBrains (PhpStorm, WebStorm, IntelliJ)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+*.tmlanguage.cache
+*.tmPreferences.cache
+*.stTheme.cache
+
+# NetBeans
+/nbproject/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# ── Logs & temp ───────────────────────────────────────────────────────────────
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# ── Test artifacts ────────────────────────────────────────────────────────────
+tests/mocks/database/ci_test.sqlite
+/tests/tests/
+/tests/results/
+
+# ── User guide (CI3 source — not needed in a project repo) ────────────────────
+user_guide_src/build/*
+user_guide_src/cilexer/build/*
+user_guide_src/cilexer/dist/*
+user_guide_src/cilexer/pycilexer.egg-info/*
